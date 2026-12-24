@@ -1,17 +1,19 @@
-% Timetable facts
-timetable(monday, 9, java, rahul, room101).
-timetable(monday, 10, python, amit, room102).
-timetable(tuesday, 9, ai, priya, room103).
-timetable(wednesday, 11, dbms, rahul, room101).
+% Student marks
+marks(rahul, 95).
+marks(amit, 65).
+marks(rohan, 30).
+marks(saurabh, 82).
 
-% Faculty query
-faculty_subject(Faculty, Subject) :-
-    timetable(_, _, Subject, Faculty, _).
+% Classification rules
+topper(X) :-
+    marks(X, M),
+    M >= 85.
 
-% Classroom query
-classroom_subject(Room, Subject) :-
-    timetable(_, _, Subject, _, Room).
+average(X) :-
+    marks(X, M),
+    M >= 40,
+    M < 85.
 
-% Day-wise query
-day_subject(Day, Subject) :-
-    timetable(Day, _, Subject, _, _).
+fail(X) :-
+    marks(X, M),
+    M < 40.
